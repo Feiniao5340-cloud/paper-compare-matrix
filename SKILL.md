@@ -1,9 +1,9 @@
 ---
 name: paper-compare-matrix
-description: "多篇科研文献横向对比与整合助手（v1.2）| Multi-document scientific paper comparison, five-level comparability gate, hidden-metric conflict detection, incremental snapshot reuse & narrow-pane matrix synthesis. 面向 2–8 篇已选文献，默认 1–3 分钟快速输出语料去重体检、表前五档操作层级可比判定、403px 窄栏自适应对比表、分歧归因与结论边界；按需懒加载展开原文直引深挖、纯矢量图与中文三线表原图核验、增量追加新论文及 Related Work 对比草稿。"
+description: "多篇科研文献横向对比与整合助手（v1.2.1）| Multi-document scientific paper comparison, five-level comparability gate, hidden-metric conflict detection, incremental snapshot reuse & narrow-pane matrix synthesis. 面向 2–8 篇已选文献，默认 1–3 分钟快速输出语料去重体检、表前五档操作层级可比判定、403px 窄栏自适应对比表、分歧归因与结论边界；按需懒加载展开原文直引深挖、纯矢量图与中文三线表原图核验、增量追加新论文及 Related Work 对比草稿。"
 ---
 
-# 多篇科研文献横向对比与整合助手（paper-compare-matrix v1.2）
+# 多篇科研文献横向对比与整合助手（paper-compare-matrix v1.2.1）
 
 专注把 **2–8 篇已选科研文献**准确、克制、可核对地放进同一套坐标系：**先单篇独立抽卡、再表前分档判可比、后跨篇归因分歧**，彻底杜绝摘要硬拼、跨口径乱排高低和二手转引污染主表。
 
@@ -20,7 +20,7 @@ description: "多篇科研文献横向对比与整合助手（v1.2）| Multi-doc
    - 回复中**绝不提及** `multi_intake.py`、`paper_triage.py`、`sciparse.py`、`query.py`、`visual_tools.py`、`corpus_overview.md`、`triage_meta.json`、`PyMuPDF`、`pdfplumber`、`SHA-256`、`status=ok` 等任何后台脚本、包名或内部字段。
    - 正文涉及货币一律写「美元」或 `USD`，**严禁裸写 `$`** 防前端误渲染成斜体公式；正文连续显著性星号须转义（如 `0.072\*\*\*`）；独立公式 `$$` 必须独占行成对闭合；每个 Markdown 表格的表头与分隔行列数必须完全相等。
 4. **严格步数与控时预算（防自写脚本、防零散拆调与防超时）**：
-   - **严禁模型自写任何 Python / Shell 脚本去解析 PDF、抽表、裁图、对比或数字符**；拿到用户给出的文件路径后**直接传给 `multi_intake.py`**（无需预先 `Test-Path`/`glob` 逐一验路），也**绝不要浪费步数执行 `query.py --help`**（完整用法已在下方给出）。
+   - **严禁模型自写任何 Python / Shell 脚本去解析 PDF、抽表、裁图、对比或数字符**；拿到用户给出的文件路径或文件夹路径后**直接传给 `multi_intake.py`**（自动展开文件夹首层文献，无需预先 `ls` / `Test-Path` / `glob` 验路），也**绝不要浪费步数执行 `query.py --help`**（完整用法已在下方给出）。
    - **首轮快轨（目标 1–2.5 分钟，总工具调用严格 ≤ 6–9 次，绝不读取 `references/`）**：① 跑 1 次 `multi_intake.py --mode fast`；② 读 1 次生成的 `corpus_overview.md`；③ 若总览已足够完成 6 模块对比则直接出稿，仅当关键口径或核心数字缺失时，最多补 **1–3 次合并式 Shell 命令**（单篇多个检索词用 `;;` 分隔一次查完，并把多篇 `query.py` 合并在 1 条命令中顺序执行）；④ 仅当高价值原图清单提示核心数值在纯矢量图或中文三线表时，首轮最多看 **1–2 张**原图 PNG（无视觉环境跳过）。**首轮严禁把检索拆成 10+ 次单条 `query.py`、分段通读 `doc.md` 全文或调用 `Get-FileHash` 核哈希**！
    - **超过 8 篇输入硬停分流**：除非用户明确要求“一次性全部精比”，跑完 `multi_intake.py` 并读完 `corpus_overview.md` 后**立即止步（零 `query.py` 调用）**，直接输出「轻量分流清单（每篇 1 句焦点、主题归属与异常提醒）+ 推荐的 6–8 篇核心对比组合」交由用户确认，严禁直接铺开 9+ 篇深比。
 
@@ -73,7 +73,7 @@ python3 "<SKILL_DIR>/scripts/multi_intake.py" "<file_1>" "<file_2>" "<file_3>" -
 5. **跨篇关系、分歧归因与负结果**（精炼 3–5 条）：
    - 每条标明五类关系之一：**`[定性共识]` / `[范围互补]` / `[版本演进]` / `[同设置直接矛盾]` / `[条件性分歧]`**；
    - 分歧按 **先显性实验条件、后隐藏变量** 归因，严禁用“多数票”或“发表更晚”强行拍板；
-   - 单独保留 **负结果 / 原文声明未做比较**；无法定论的开放分歧转为 2–3 条具体 **「待补查清单」**。
+   - 单独保留 **负结果 / 原文声明未做比较**；表内单格控字时，对决定方案选型的**关键子集表现与核心消融差值**须在本节补齐，不要因控字丢掉决策关键数；无法定论的开放分歧转为 2–3 条具体 **「待补查清单」**。
 6. **底部 1 行按需深挖入口**（全回复绝对最后一行，与上方留 1 空行，≤ 40 字，之后不追加分割线或注脚）：
    - **深挖分歧与原文直引** / **核对关键图表或三线表原图** / **追加新论文更新对比** / **整理 Related Work 对比段**
 
