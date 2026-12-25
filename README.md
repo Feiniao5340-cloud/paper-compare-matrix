@@ -1,4 +1,4 @@
-# paper-compare-matrix（v1.2.0）
+# paper-compare-matrix（v1.2.1）
 
 一个用于**多篇中英文科研文献横向对比与整合**的 Agent Skill（聚焦 **2–8 篇已选文献**，超过 8 篇自动先做轻量分流）。支持 PDF、DOCX、Markdown、TXT、HTML 等常见学术文本与多篇混合输入，兼容玻尔科学空间（网页端及 macOS / Windows 桌面端）、DSH、Claude Code、Codex、Cursor 等支持 Agent Skills 标准的工具。
 
@@ -16,15 +16,15 @@
 ### 方式一：玻尔科学空间网页端（零配置）
 
 1. 进入 **智能体广场 → 我的 Skill → + 添加 Skill**；
-2. 上传 `paper-compare-matrix-v1.2.0.zip` 并开启启用开关（在玻尔中推荐搭配 `DeepSeek V4.1 Flash 1214` 使用）。
+2. 上传 `paper-compare-matrix-v1.2.1.zip` 并开启启用开关（在玻尔中推荐搭配 `DeepSeek V4.1 Flash 1214` 使用）。
 
 ### 方式二：玻尔科学空间桌面客户端（macOS / Windows）
 
-直接将 `paper-compare-matrix-v1.2.0.zip` 或解压后的目录发给客户端内助手，让其自动安装到当前生效的本地技能目录。
+直接将 `paper-compare-matrix-v1.2.1.zip` 或解压后的目录发给客户端内助手，让其自动安装到当前生效的本地技能目录。
 
 ### 方式三：其他兼容 Agent Skills 的工具
 
-克隆本仓库或下载 Release 中的 `paper-compare-matrix-v1.2.0.zip` 解压后，将整个 `paper-compare-matrix/` 目录放入对应工具的技能目录（如 `~/.dsh/skills/`、`~/.claude/skills/`、`~/.codex/skills/` 或项目 `.agents/skills/`）即可识别。
+克隆本仓库或下载 Release 中的 `paper-compare-matrix-v1.2.1.zip` 解压后，将整个 `paper-compare-matrix/` 目录放入对应工具的技能目录（如 `~/.dsh/skills/`、`~/.claude/skills/`、`~/.codex/skills/` 或项目 `.agents/skills/`）即可识别。
 
 ## 使用方法
 
